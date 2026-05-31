@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>p5.js 작품 모음</title>
+  <link rel="stylesheet" type="text/css" href="style.css">
+</head>
+<body>
+
+  <h1>나의 p5.js 작품</h1>
+
+  <main id="projects">
+    <div class="cell">
+      <button class="zoom-btn" onclick="openModal('sample1/index.html')" title="크게 보기">⛶</button>
+      <iframe src="sample1/index.html" scrolling="no"></iframe>
+    </div>
+
+    <div class="cell">
+      <button class="zoom-btn" onclick="openModal('sample4/index.html')" title="크게 보기">⛶</button>
+      <iframe src="sample4/index.html" scrolling="no"></iframe>
+    </div>
+
+    <div class="cell">
+      <button class="zoom-btn" onclick="openModal('sample2/index.html')" title="크게 보기">⛶</button>
+      <iframe src="sample2/index.html" scrolling="no"></iframe>
+    </div>
+
+    <div class="cell">
+      <button class="zoom-btn" onclick="openModal('sample3/index.html')" title="크게 보기">⛶</button>
+      <iframe src="sample3/index.html" scrolling="no"></iframe>
+    </div>
+  </main>
+
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-content">
+      <button class="close-btn" onclick="closeModal()" title="닫기">×</button>
+      <iframe id="modalIframe" src="" scrolling="no"></iframe>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>

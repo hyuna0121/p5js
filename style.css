@@ -1,0 +1,196 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", Roboto, "Noto Sans KR", sans-serif;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    padding: 40px 24px;
+    background-color: #e0f2fe;
+    background-image: radial-gradient(#7dd3fc 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+h1 {
+    margin-bottom: 40px;
+    font-size: 2rem;
+    font-weight: 800;
+    color: #1e3a8a;
+    letter-spacing: -0.5px;
+    text-shadow: 2px 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+#projects {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+    max-width: 620px; 
+    gap: 20px;
+}
+
+#projects .cell {
+    height: 228px;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #e1e4e8;
+    border-radius: 12px;
+    background-color: #ffffff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+#projects .cell:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+}
+
+#projects .cell::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 28px;
+    background-color: #f6f8fa;
+    border-bottom: 1px solid #e1e4e8;
+    background-image: 
+    radial-gradient(circle, #ff5f56 50%, transparent 55%),
+    radial-gradient(circle, #ffbd2e 50%, transparent 55%),
+    radial-gradient(circle, #27c93f 50%, transparent 55%);
+    background-size: 12px 12px;
+    background-position: 12px 8px, 28px 8px, 44px 8px;
+    background-repeat: no-repeat;
+    z-index: 10;
+}
+
+.zoom-btn {
+    position: absolute;
+    top: 4px;
+    right: 8px;
+    width: 24px;
+    height: 24px;
+    background: rgba(0,0,0,0.05);
+    border-radius: 4px;
+    border: none;
+    font-size: 14px;
+    color: #555;
+    cursor: pointer;
+    z-index: 20;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.zoom-btn:hover {
+    background: rgba(0,0,0,0.1);
+    color: #000;
+}
+
+#projects .cell iframe {
+    position: absolute;
+    top: 28px; 
+    left: 0;
+    width: 600px;
+    height: 400px;
+    border: none;
+    overflow: hidden; 
+    transform-origin: top left;
+    transform: scale(0.5);
+}
+
+.modal-overlay {
+    display: none; 
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(15, 23, 42, 0.5);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 100;
+    justify-content: center;
+    align-items: center;
+    animation: fadeIn 0.3s ease-out forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.modal-content {
+    position: relative;
+    width: 600px;
+    height: 428px; 
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+    animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes popIn {
+    from { transform: scale(0.9); }
+    to { transform: scale(1); }
+}
+
+.modal-content::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 28px;
+    background-color: #f6f8fa;
+    border-bottom: 1px solid #e1e4e8;
+    background-image: 
+    radial-gradient(circle, #ff5f56 50%, transparent 55%),
+    radial-gradient(circle, #ffbd2e 50%, transparent 55%),
+    radial-gradient(circle, #27c93f 50%, transparent 55%);
+    background-size: 12px 12px;
+    background-position: 12px 8px, 28px 8px, 44px 8px;
+    background-repeat: no-repeat;
+    z-index: 10;
+}
+
+.close-btn {
+    position: absolute;
+    top: 4px;
+    right: 8px;
+    width: 24px;
+    height: 24px;
+    background: rgba(0,0,0,0.05);
+    border-radius: 4px;
+    border: none;
+    font-size: 18px;
+    line-height: 1;
+    color: #555;
+    cursor: pointer;
+    z-index: 20;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.close-btn:hover {
+    background: #ff5f56;
+    color: #fff;
+}
+
+.modal-content iframe {
+    position: absolute;
+    top: 28px;
+    left: 0;
+    width: 100%;
+    height: calc(100% - 28px);
+    border: none;
+    overflow: hidden;
+}
